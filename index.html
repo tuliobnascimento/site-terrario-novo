@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoJornal | Conscientização & Diversidade</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="icon">🌿</span> EcoJornal
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#evolucao">Evolução das Plantas</a></li>
+                <li><a href="#biomas">Biomas</a></li>
+                <li><a href="#biodiversidade">Biodiversidade</a></li>
+                <li><a href="#questoes">Questões Ambientais</a></li>
+                <li><a href="#figuras">Figuras Históricas</a></li>
+                <li><a href="#quiz">Quiz Ambiental</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Conscientização Ambiental e Diversidade das Plantas</h1>
+            <p>Compreender a natureza é o primeiro passo para salvá-la. Uma visão científica essencial para a vida na Terra.</p>
+            <a href="#evolucao" class="btn">Explorar Conteúdo</a>
+        </div>
+    </section>
+
+    <section class="container intro-section">
+        <h2>O Papel Fundamental da Natureza</h2>
+        <p>As plantas são a base da vida na Terra, responsáveis pela produção de oxigênio e regulação climática. Nossos biomas brasileiros abrigam a maior biodiversidade do planeta, mas sofrem graves impactos da ação humana. A conservação ambiental não é uma escolha, é uma necessidade urgente de sobrevivência.</p>
+        
+        <div class="stats-cards">
+            <div class="card stat">
+                <h3>20%</h3>
+                <p>Do oxigênio mundial vem de ecossistemas marinhos e florestais.</p>
+            </div>
+            <div class="card stat">
+                <h3>6</h3>
+                <p>Grandes biomas formam o território brasileiro.</p>
+            </div>
+        </div>
+
+        <h3 class="section-subtitle">Dashboard Hídrico Interativo</h3>
+        <p>Reservas hídricas em ordem decrescente de volume e importância integrada:</p>
+        <div id="dashboard-hidrico" class="dashboard-grid"></div>
+    </section>
+
+    <section id="evolucao" class="container bg-light">
+        <h2>Evolução e Diversidade das Plantas</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Algas Ancestrais (Carófitas)</h3>
+                <p>Consideradas os ancestrais das plantas terrestres. Possuem clorofila a e b e parede de celulose. Marcaram o início da transição evolutiva para a terra firme.</p>
+            </div>
+            <div class="card">
+                <h3>Briófitas</h3>
+                <p>Musgos e hepáticas. Plantas avasculares de pequeno porte, dependentes de ambientes úmidos. Reprodução dependente da água. Pioneiras ecológicas.</p>
+            </div>
+            <div class="card">
+                <h3>Pteridófitas</h3>
+                <p>Samambaias e avencas. Primeiras plantas vasculares (xilema e floema), permitindo maior porte. Ainda dependem da água para a fecundação.</p>
+            </div>
+            <div class="card">
+                <h3>Gimnospermas</h3>
+                <p>Pinheiros e araucárias. Primeiras plantas com sementes nulas (sem fruto). Independência da água para reprodução graças ao tubo polínico.</p>
+            </div>
+            <div class="card">
+                <h3>Angiospermas</h3>
+                <p>Maior grupo atual. Possuem flores e frutos que protegem a semente. Atraem polinizadores e dispersores, garantindo sucesso evolutivo.</p>
+            </div>
+            <div class="card">
+                <h3>Reprodução e Classificação</h3>
+                <p>Divididas em Monocotiledôneas e Eudicotiledôneas. Alternam reprodução sexuada (garante variabilidade) e assexuada (propagação rápida).</p>
+            </div>
+        </div>
+
+        <h3 class="section-subtitle">Foco: Plantas da Mata Atlântica</h3>
+        <div class="grid-3">
+            <div class="card plant-card">
+                <h4>Pau-brasil (Paubrasilia echinata)</h4>
+                <p>Árvore símbolo. Importância histórica e ecológica. Sementes dispersas pelo vento e animais.</p>
+            </div>
+            <div class="card plant-card">
+                <h4>Ipê-amarelo (Handroanthus albus)</h4>
+                <p>Árvore de grande porte, caducifólia, floração exuberante essencial para polinizadores.</p>
+            </div>
+            <div class="card plant-card">
+                <h4>Bromélias e Orquídeas</h4>
+                <p>Epífitas que acumulam água e nutrientes, criando micro-habitats essenciais no dossel da floresta.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="biomas" class="container">
+        <h2>Explorando os Biomas Brasileiros</h2>
+        <p>Selecione um estado para descobrir sua riqueza natural e desafios ambientais.</p>
+        
+        <div class="state-filter">
+            <select id="state-select">
+                <option value="">Selecione um Estado...</option>
+                <option value="BA">Bahia (BA)</option>
+                <option value="PE">Pernambuco (PE)</option>
+                <option value="MG">Minas Gerais (MG)</option>
+                <option value="PA">Pará (PA)</option>
+                <option value="MT">Mato Grosso (MT)</option>
+                <option value="RS">Rio Grande do Sul (RS)</option>
+            </select>
+        </div>
+        
+        <div id="state-result" class="state-card hidden"></div>
+
+        <h3 class="section-subtitle mt-4">Perfil de Vegetação Interativo</h3>
+        <p>Clique nas camadas para descobrir as espécies típicas.</p>
+        <div class="vegetation-profile">
+            <div class="layer dossel" onclick="showLayerInfo('dossel')">Dossel</div>
+            <div class="layer arboreo" onclick="showLayerInfo('arboreo')">Estrato Arbóreo</div>
+            <div class="layer arbustivo" onclick="showLayerInfo('arbustivo')">Estrato Arbustivo</div>
+            <div class="layer herbaceo" onclick="showLayerInfo('herbaceo')">Estrato Herbáceo</div>
+        </div>
+        <div id="layer-info" class="layer-info-box">Selecione uma camada acima.</div>
+    </section>
+
+    <section id="questoes" class="container bg-light">
+        <h2>Questões Ambientais Críticas</h2>
+        <div class="grid-2">
+            <div class="card issue-card">
+                <h3>Desmatamento e Queimadas</h3>
+                <p>Causam perda direta de biodiversidade, destruição de habitats e emissão massiva de gases de efeito estufa. As queimadas afetam letalmente fauna e flora local.</p>
+            </div>
+            <div class="card issue-card">
+                <h3>Agrotóxicos (Bioacumulação)</h3>
+                <p>Toxinas se acumulam nos tecidos (bioacumulação) e sua concentração aumenta ao longo da cadeia alimentar (biomagnificação), impactando severamente a saúde humana e ambiental.</p>
+            </div>
+            <div class="card issue-card">
+                <h3>Garimpo e Mercúrio</h3>
+                <p>A contaminação de rios pelo mercúrio entra na cadeia alimentar aquática. Peixes contaminados chegam às populações humanas, causando graves doenças neurológicas.</p>
+            </div>
+            <div class="card issue-card">
+                <h3>Mudanças Climáticas</h3>
+                <p>O aquecimento global impulsiona eventos climáticos extremos. A alteração dos padrões de chuva e temperatura ameaça a sobrevivência de ecossistemas inteiros.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="figuras" class="container">
+        <h2>Figuras Históricas da Ciência</h2>
+        <div class="grid-3">
+            <div class="card person-card">
+                <h3>Charles Darwin</h3>
+                <p>Pai da teoria da evolução por seleção natural, mudou nossa compreensão da vida na Terra.</p>
+            </div>
+            <div class="card person-card">
+                <h3>Gregor Mendel</h3>
+                <p>Pioneiro da genética. Seus estudos com ervilhas explicaram a hereditariedade nas plantas.</p>
+            </div>
+            <div class="card person-card">
+                <h3>José Lutzenberger</h3>
+                <p>Um dos maiores ambientalistas brasileiros, lutou incansavelmente contra o uso indiscriminado de agrotóxicos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="container bg-light">
+        <h2>Quiz Ambiental</h2>
+        <p>Teste seus conhecimentos sobre biologia e preservação.</p>
+        <div id="quiz-container" class="card quiz-box">
+            <div id="quiz-question" class="quiz-question">Carregando quiz...</div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <button id="next-btn" class="btn hidden">Próxima Pergunta</button>
+            <div id="quiz-result" class="hidden"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h3>EcoJornal</h3>
+                <p>"A Terra não é uma herança de nossos pais, mas um empréstimo de nossos filhos."</p>
+            </div>
+            <div class="footer-links">
+                <p><strong>Créditos:</strong> Portal educativo de biologia e ciências focado no desenvolvimento sustentável.</p>
+                <p><strong>Fontes:</strong> IBGE, INPE, Ministério do Meio Ambiente, Livros didáticos de Biologia.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoJornal Educativo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
